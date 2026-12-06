@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Videos & personal footage (privacy / size)
+*.mp4
+*.mkv
+*.avi
+*.mov
+clips/
+live_runs/
+
+# Model weights & TensorRT engines (size / device-specific)
+*.pt
+*.pth
+*.onnx
+*.engine
+*.gguf
+*.bin
+models/
+
+# Generated experiment outputs & crops
+results/
+r_*/
+ab_*/
+*.log
+*_peek_*.jpg
+owner_*.jpg
+taker_*.jpg
+event_*.jpg
+vlm_input.jpg
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
