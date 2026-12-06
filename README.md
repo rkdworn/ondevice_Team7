@@ -54,13 +54,21 @@ S3 경량 판정 (상의·하의 Lab 색 중앙값 거리 d)
 
 ```bash
 source ~/theft_py/env.sh            # torch · ultralytics 환경 로드 (환경에 맞게 조정)
-source vlm_server.sh                # start_vlm / stop_vlm 함수 로드
+source vlm_server.sh                # start_vlm / stop_vlm 함수 로드 (저장소 루트에서 실행)
 start_vlm q3vl                      # Qwen3-VL-2B 서버를 127.0.0.1:8080에 기동 (약 10~20초)
 
 # ... 판정 또는 라이브 시연 실행 ...
 
 stop_vlm                            # 서버 종료 (메모리 약 2.5GB 반환)
 ```
+
+> `llama-server` 경로가 다른 환경에서는 아래처럼 직접 띄울 수 있습니다(`--vlm-url`로 주소 변경 가능):
+> ```bash
+> llama-server \
+>   -m <경로>/Qwen3VL-2B-Instruct-Q4_K_M.gguf \
+>   --mmproj <경로>/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf \
+>   -ngl 99 -c 2048 -np 1 --host 127.0.0.1 --port 8080
+> ```
 
 ### 3.2 오프라인 영상 일괄 판정 및 채점
 
@@ -89,20 +97,24 @@ python3 채점.py dataset/labels.csv r_b1/results.csv results/results.csv r_b3/r
 ### 3.3 실시간 라이브 데모
 
 ```bash
-# 1) 보드에서 직접 실행 (카메라 입력, 처음 3초는 빈 화면으로 배경 학습)
-python3 live_demo.py --mode P --out live_runs/cam_demo
+# 1) 보드 터미널에서 직접 실행 (화면 스트림 끄고 live.mp4 + result.json 저장, 처음 3초는 빈 화면)
+python3 live_demo.py --mode P --no-stream --out live_runs/cam_demo
 
-# 2) 보드에서 녹화 클립을 실제 속도로 재생하며 시연/측정 (화면 없이 측정 시 --no-stream)
-python3 live_demo.py --mode P --file clips/c004_T4_on.mp4 --no-stream --out live_runs/c004
+# 2) 보드에서 녹화 클립을 실제 속도로 재생하며 측정 (--no-stream 생략 시 stdout으로 JPEG 스트림 출력)
+python3 live_demo.py --mode P --file clips/c004_T4_on.mp4 --no-stream --out live_runs/tp2/c004_T4_on
 
 # 3) 노트북(Windows PowerShell)에서 보드 화면을 SSH로 받아 실시간 창으로 보기
+#    (전제: ~/.ssh/config 에 호스트명 'odai' 등록, 보드 경로 ~/theft 에 코드 배치)
 python 시연_보기.py                                  # 웹캠 실시간 시연 (mode P)
 python 시연_보기.py --file clips/c004_T4_on.mp4      # 녹화 클립 실시간 재생 시연
 ```
 
 - 화면 상단에 시각·FSM 상태·처리 FPS·YOLO 호출 수, 하단에 최종 판정(`THEFT`/`OWNER`/`UNKNOWN`)과 경로(`FAST`/`VLM`/`HOLD`)가 실시간 표시됩니다.
 - VLM 요청은 별도 스레드에서 비동기로 처리해 화면 멈춤을 막습니다.
-- 실시간 E2E 지연 집계: `python3 e2e_summary.py dataset/labels.csv live_runs/run1 live_runs/run2 ...`
+- 실시간 E2E 지연 집계 (`<실험폴더>/<클립폴더>/result.json` 구조의 상위 폴더 전달):
+  ```bash
+  python3 e2e_summary.py dataset/labels.csv live_runs/tp2
+  ```
 
 ---
 
