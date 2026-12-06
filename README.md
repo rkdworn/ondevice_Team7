@@ -175,6 +175,6 @@ python 시연_보기.py --file clips/c004_T4_on.mp4      # 녹화 클립 실시�
 
 ## 7. AI 도구 사용 내역
 
-- **코드 작성·실험 설계·분석:** Claude Code (Anthropic)
-- **설계 검토·교차검증:** Gemini, ChatGPT
+- **코드 작성·실험 설계·분석:** Claude Code (Anthropic, Claude Opus 5.5)
+- **독립 검토:** Claude Fable 5.2(최종 구성 검토), Gemini(Gemini 4 Neon) · ChatGPT(GPT-6.2 Astra)(설계 검토·첫 성적 교차검증)
 - 모든 판정 규칙과 파라미터는 우리 팀 개발 클립의 실측 결과로 결정했으며, 근거를 코드 주석과 보고서에 기록했습니다.
